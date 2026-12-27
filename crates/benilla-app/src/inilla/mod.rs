@@ -116,7 +116,7 @@ impl Plugin for InillaPlugin {
             Update,
             synth::run_vm_ops
                 .after(benilla_world::schedule::WorldStage::Net)
-                .before(crate::ui_script::UiInput),
+                .before(crate::ui_script::UiTick),
         )
         .add_systems(
             Update,

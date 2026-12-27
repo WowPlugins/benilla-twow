@@ -155,6 +155,12 @@ windows-sys = { version = "0.59", features = [
 # spike needs.
 [target.'cfg(target_os = "android")'.dependencies]
 bevy = { workspace = true, features = ["android-native-activity"] }
+# The soft keyboard: the library's own `show_soft_input` dials `InputMethodManager.showSoftInput`
+# on the decor view, which a non-editable NativeActivity view is refused (`onFailed at
+# PHASE_CLIENT_VIEW_SERVED`, seen on-device) — android_keyboard.rs walks
+# `DecorView.getWindowInsetsController().show(Type.ime())` instead. Same 0.22 line as
+# android-activity 0.6.1 pulls, so one copy compiles.
+jni = "0.22.4"
 
 # arboard has no Android backend at all (verified against its own src/platform/mod.rs: the linux
 # module is `cfg(not(target_os = "android"))`, and there is no android module anywhere in the

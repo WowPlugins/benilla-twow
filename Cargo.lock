@@ -531,6 +531,7 @@ dependencies = [
  "indexmap",
  "inilla-core",
  "inilla-platform",
+ "jni 0.22.4",
  "kira",
  "libc",
  "md-5",
